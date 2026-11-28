@@ -4,10 +4,12 @@ on:
     branches:
       - main
       - nixos-26.05
+      - nixos-26.11
   pull_request:
     branches:
       - main
       - nixos-26.05
+      - nixos-26.11
 permissions: {}
 
 env:
@@ -88,7 +90,10 @@ jobs:
       - name: Login
         if: |
           github.ref_name == 'main' ||
-          github.ref_name == 'nixos-26.05'
+          github.ref_name == 'master' ||
+          github.ref_name == 'nixos-unstable' ||
+          github.ref_name == 'nixos-26.05' ||
+          github.ref_name == 'nixos-26.11'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >-
@@ -100,7 +105,10 @@ jobs:
       - name: Push
         if: |
           github.ref_name == 'main' ||
-          github.ref_name == 'nixos-26.05'
+          github.ref_name == 'master' ||
+          github.ref_name == 'nixos-unstable' ||
+          github.ref_name == 'nixos-26.05' ||
+          github.ref_name == 'nixos-26.11'
         run: >-
           nix run nixpkgs#skopeo --
           copy docker-archive:result
@@ -110,7 +118,10 @@ jobs:
     name: Create and Push Manifest
     if: |
       github.ref_name == 'main' ||
-      github.ref_name == 'nixos-26.05'
+      github.ref_name == 'master' ||
+      github.ref_name == 'nixos-unstable' ||
+      github.ref_name == 'nixos-26.05' ||
+      github.ref_name == 'nixos-26.11'
     runs-on: ubuntu-26.04
     strategy:
       matrix:
